@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>白龙 · 网络诊断</title>
+<link rel="stylesheet" href="style.css">
+<header><img src="icon.png" width="38"><b>白龙网络检测 <small>0.2</small></b><button id="wide">独立窗口 ↗</button></header>
+<nav><button>出口</button><button>线路</button><button>隐私</button><button>记录</button><button>设置</button></nav>
+<div id="msg" role="status"></div>
+<main>
+<article><span id="state">等待检测</span><h2 id="location">从当前线路开始</h2><div id="addr"></div><button id="scan">检测出口</button> <button id="mask">显示地址</button></article>
+<p id="notes"></p><section id="details"></section>
+<small>查询 ipwho.is、ipify 双栈端点及 Cloudflare。分流时各网站出口可能不同。网络类型依据机构名称推测，无法确认住宅属性。</small>
+</main>
+<main hidden>
+<section><b>HTTPS 响应测试</b><p id="sites"></p><button id="test">测试所选站点</button><pre id="result"></pre>
+<small>站点只测响应耗时，错误页也可能响应。Cloudflare 另测 8 次，统计请求失败率和相邻成功耗时差。保持窗口打开。</small></section>
+<section><b>下载测速</b><p>向 speed.cloudflare.com 请求约 5 MB 的数据，结果包含连接开销。</p><button id="speed">开始下载测试</button><pre id="mb"></pre></section>
+<section id="local"></section>
+</main>
+<main hidden>
+<section><b>WebRTC 候选地址</b><p>会联系 Google STUN，可能绕过浏览器代理并暴露网络地址。仅在接受后点击。</p><button id="rtc">采集并对比出口</button><pre id="ice"></pre><small>只比较公网映射候选与最近一次出口。未采集到地址不能排除泄漏。</small></section>
+<section><b>DNS 解析对比</b><p>向 Google 和 Cloudflare 的公共 DoH 服务查询所填域名。</p>
+<input id="domain" value="example.com" maxlength="253"><select id="type"><option>A</option><option>AAAA</option></select> <button id="dns">查询</button><pre id="answers"></pre>
+<small>CDN 可能返回不同地址。这里无法识别系统实际使用的 DNS。可在外部网站手动检查，打开后网站可见你的访问地址。</small><p><a href="https://browserleaks.com/dns" target="_blank" rel="noreferrer">外部 DNS 泄漏测试 ↗</a></p></section>
+</main>
+<main hidden>
+<section><b>出口历史</b><p><input id="filter" placeholder="搜索标签、国家或城市"></p><div id="summary"></div><div id="history"></div></section>
+<section><b>线路对比 · 最近 30 轮手动测试</b><div id="compare"></div></section>
+<button id="export">导出脱敏 JSON</button> <button id="clear">清空历史</button><p>导出仅含时间、国家、事件与测速统计。清空也会重置变更基线，监测开关保持不变。</p>
+</main>
+<main hidden>
+<section><label>定时检测并通知 <input type="checkbox" id="watch"></label>
+<label>间隔（分钟）<select id="minutes"><option>5</option><option>15</option><option>30</option><option>60</option></select></label>
+<label>预期国家代码<input id="region" placeholder="US 或留空" maxlength="2"></label>
+<label>当前线路标签<input id="label" maxlength="28" placeholder="例如 宿舍 A"></label>
+<label>保留出口记录<select id="limit"><option>30</option><option>120</option><option>500</option></select></label>
+<button id="save">保存设置</button></section>
+<small>后台仅执行出口查询。浏览器关闭或休眠时可能停止，系统可能屏蔽通知。改标签不会切换代理或重置基线。缩短保留长度会立即截断历史。地址默认隐藏，完整记录仍保存在浏览器本地。未读取页面、浏览历史或 Cookie。</small>
+</main>
+<script src="core.js"></script><script src="ui.js"></script></html>
